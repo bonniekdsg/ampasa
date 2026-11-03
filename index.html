@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RbiNvXG5Q9BJ6m7cLnmJXsbGU2TJ0TClGhpbgPkvzkw='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Prévia sem domínio definido: fora do Google até a publicação (SEO-06). -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>AMPASA | Associação Nacional do Ministério Público de Defesa da Saúde</title>
+  <meta name="description" content="A AMPASA reúne membros do Ministério Público de todo o Brasil para fortalecer a defesa da saúde pública, do SUS e do direito fundamental à saúde.">
+  <meta name="theme-color" content="#5a0a26">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="AMPASA">
+  <meta property="og:title" content="AMPASA | O direito à saúde nos une">
+  <meta property="og:description" content="Fortalecemos a atuação do Ministério Público na defesa da saúde e do SUS em todo o Brasil.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="fonts/source-serif-4-bold-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Liga os estados iniciais das entradas só quando há JS. Se main.js não
+       sinalizar em 3s (falha de rede, erro), o conteúdo aparece sem animação.
+       Se mudar este script, recalcule o hash dele na CSP acima (npm test confere). -->
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ampasaReady)document.documentElement.classList.remove('js')},3000);</script>
+  <script src="main.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="header" data-header>
+    <div class="header__inner">
+      <a class="header__logo" href="./" aria-label="AMPASA, Associação Nacional do Ministério Público de Defesa da Saúde. Página inicial">
+        <img src="img/logo.svg" width="288" height="69" alt="">
+      </a>
+
+      <button class="header__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="visually-hidden" data-menu-label>Abrir menu</span>
+        <span class="header__toggle-bars" aria-hidden="true"></span>
+      </button>
+
+      <div class="header__menu" id="menu" data-menu>
+        <nav class="nav" aria-label="Principal">
+          <ul class="nav__list" role="list">
+            <li class="nav__item">
+              <button class="nav__link" type="button" popovertarget="submenu-ampasa" data-submenu-trigger>
+                A AMPASA
+                <img class="nav__chevron" src="img/icon-chevron-down.svg" width="14" height="14" alt="">
+              </button>
+              <div class="submenu" id="submenu-ampasa" popover data-submenu>
+                <ul role="list">
+                  <li><a href="#compromisso">Quem somos</a></li>
+                  <li><a href="#atuacao">Nossa atuação</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav__item">
+              <button class="nav__link" type="button" popovertarget="submenu-atuacao" data-submenu-trigger>
+                Atuação
+                <img class="nav__chevron" src="img/icon-chevron-down.svg" width="14" height="14" alt="">
+              </button>
+              <div class="submenu" id="submenu-atuacao" popover data-submenu>
+                <ul role="list">
+                  <li><a href="#defesa-do-sus">Defesa do SUS</a></li>
+                  <li><a href="#articulacao-nacional">Articulação nacional</a></li>
+                  <li><a href="#direito-a-saude">Direito à saúde</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav__item"><a class="nav__link" href="#noticias">Notícias</a></li>
+            <li class="nav__item"><a class="nav__link" href="documentos/" data-pendente>Documentos</a></li>
+            <li class="nav__item"><a class="nav__link" href="contato/" data-pendente>Contato</a></li>
+          </ul>
+        </nav>
+        <span class="header__divider" aria-hidden="true"></span>
+        <a class="btn btn--primary btn--md header__cta" href="associado/" data-pendente>
+          <img class="btn__icon" src="img/icon-user.svg" width="22" height="22" alt="">
+          Área do associado
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero__photo">
+        <source media="(max-width: 1024px)" type="image/avif" srcset="img/hero-people-800.avif 800w, img/hero-people-1400.avif 1400w" sizes="100vw">
+        <source media="(max-width: 1024px)" type="image/webp" srcset="img/hero-people-800.webp 800w, img/hero-people-1400.webp 1400w" sizes="100vw">
+        <source type="image/avif" srcset="img/hero-wide-1960.avif 1960w, img/hero-wide-3920.avif 3920w" sizes="1957px">
+        <source type="image/webp" srcset="img/hero-wide-1960.webp 1960w, img/hero-wide-3920.webp 3920w" sizes="1957px">
+        <img src="img/hero-wide-1960.webp" width="1960" height="660" fetchpriority="high" decoding="async"
+             alt="Médico, médica e enfermeira conversam sorrindo em frente a uma Unidade Básica de Saúde do SUS">
+      </picture>
+
+      <div class="hero__content container">
+        <h1 class="hero__title" id="hero-title">
+          <span>O direito à</span> <span>saúde nos une.</span>
+        </h1>
+        <span class="accent-bar" aria-hidden="true"></span>
+        <p class="hero__lead">Fortalecemos a atuação do Ministério Público na defesa da saúde e do SUS em todo o Brasil.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#compromisso">
+            Conheça a AMPASA
+            <img class="btn__icon btn__icon--end" src="img/icon-arrow-white.svg" width="22" height="22" alt="">
+          </a>
+          <a class="btn btn--outline btn--lg" href="#atuacao">
+            Nossa atuação
+            <img class="btn__icon btn__icon--end" src="img/icon-arrow-white.svg" width="22" height="22" alt="">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="commitment" id="compromisso" aria-labelledby="compromisso-title">
+      <img class="commitment__seal" src="img/selo.svg" width="321" height="321" alt="">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2 class="section-title" id="compromisso-title">Compromisso com a saúde de todos</h2>
+          <span class="accent-bar" aria-hidden="true"></span>
+          <p class="commitment__lead">A AMPASA reúne membros do Ministério Público de todo o Brasil com o propósito de fortalecer a defesa da saúde pública, do SUS e do direito fundamental à saúde.</p>
+        </header>
+
+        <ul class="pillars" id="atuacao" role="list" aria-label="Nossa atuação">
+          <li class="pillar" id="defesa-do-sus" data-reveal>
+            <span class="pillar__icon"><img src="img/icone-cruz.svg" width="41" height="41" alt=""></span>
+            <h3 class="pillar__title">Defesa do SUS</h3>
+            <p class="pillar__text">Atuação qualificada em prol do fortalecimento, da universalidade e da integralidade do SUS.</p>
+          </li>
+          <li class="pillar" id="articulacao-nacional" data-reveal>
+            <span class="pillar__icon"><img src="img/icone-pessoas.svg" width="41" height="41" alt=""></span>
+            <h3 class="pillar__title">Articulação nacional</h3>
+            <p class="pillar__text">Integração e troca de experiências entre membros do Ministério Público de todo o país.</p>
+          </li>
+          <li class="pillar" id="direito-a-saude" data-reveal>
+            <span class="pillar__icon"><img src="img/icone-balanca.svg" width="41" height="41" alt=""></span>
+            <h3 class="pillar__title">Direito à saúde</h3>
+            <p class="pillar__text">Promoção, proteção e efetivação do direito fundamental à saúde, com foco na equidade, na qualidade e no acesso universal.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="news" id="noticias" aria-labelledby="noticias-title">
+      <div class="container">
+        <div class="news__head" data-reveal>
+          <div class="section-head">
+            <h2 class="section-title" id="noticias-title">Notícias e atualizações</h2>
+            <span class="accent-bar" aria-hidden="true"></span>
+          </div>
+          <a class="link-arrow" href="noticias/" data-pendente>
+            Ver todas as notícias
+            <img src="img/icon-arrow-link.svg" width="18" height="18" alt="">
+          </a>
+        </div>
+
+        <ul class="news__grid" role="list">
+          <li data-reveal>
+            <article class="card">
+              <picture class="card__media">
+                <source type="image/avif" srcset="img/card-sus-306.avif">
+                <img src="img/card-sus-306.webp" width="306" height="142" loading="lazy" decoding="async"
+                     alt="Placa com o logotipo do SUS em uma parede de azulejos">
+              </picture>
+              <div class="card__body">
+                <span class="tag">Institucional</span>
+                <h3 class="card__title"><a class="card__link" href="noticias/ampasa-reforca-compromisso-com-o-sus/" data-pendente>AMPASA reforça compromisso com a defesa e o fortalecimento do SUS</a></h3>
+                <p class="card__text">Associação destaca a importância da atuação coordenada do Ministério Público para a efetivação do direito à saúde em todo o Brasil.</p>
+                <span class="card__more" aria-hidden="true">Leia mais <img src="img/icon-arrow-card.svg" width="16" height="16" alt=""></span>
+              </div>
+            </article>
+          </li>
+          <li data-reveal>
+            <article class="card">
+              <picture class="card__media">
+                <source type="image/avif" srcset="img/card-encontro-306.avif">
+                <img src="img/card-encontro-306.webp" width="306" height="142" loading="lazy" decoding="async"
+                     alt="Mesa de reunião com microfone e participantes em debate">
+              </picture>
+              <div class="card__body">
+                <span class="tag">Atuação</span>
+                <h3 class="card__title"><a class="card__link" href="noticias/encontro-nacional-debate-defesa-da-saude-publica/" data-pendente>Encontro nacional debate desafios e estratégias para a defesa da saúde pública</a></h3>
+                <p class="card__text">Membros do Ministério Público de diversas unidades da Federação discutem iniciativas, boas práticas e prioridades de atuação na área da saúde.</p>
+                <span class="card__more" aria-hidden="true">Leia mais <img src="img/icon-arrow-card.svg" width="16" height="16" alt=""></span>
+              </div>
+            </article>
+          </li>
+          <li data-reveal>
+            <article class="card">
+              <picture class="card__media">
+                <source type="image/avif" srcset="img/card-vacinacao-306.avif">
+                <img src="img/card-vacinacao-306.webp" width="306" height="142" loading="lazy" decoding="async"
+                     alt="Profissional de saúde vacina uma senhora sorridente">
+              </picture>
+              <div class="card__body">
+                <span class="tag">Direito à saúde</span>
+                <h3 class="card__title"><a class="card__link" href="noticias/ampasa-acompanha-acesso-a-vacinacao/" data-pendente>AMPASA acompanha medidas para ampliar o acesso à vacinação no país</a></h3>
+                <p class="card__text">A entidade destaca a relevância da vacinação como estratégia de saúde pública e acompanha a adoção de medidas para garantir sua ampla oferta.</p>
+                <span class="card__more" aria-hidden="true">Leia mais <img src="img/icon-arrow-card.svg" width="16" height="16" alt=""></span>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img class="footer__wave" src="img/onda.svg" width="1920" height="187" alt="">
+  </footer>
+</body>
+</html>
