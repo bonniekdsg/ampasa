@@ -282,6 +282,58 @@ try {
   check(mob.open && mob.label === "Fechar menu", "botão abre o menu e troca o nome acessível");
   check(mob.closed, "Esc fecha o menu e devolve o foco ao botão");
 
+  // ---------- Movimento (com animação ligada) ----------
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+  const desk = VIEWPORTS.find((v) => v.name === "1440");
+  await send("Emulation.setDeviceMetricsOverride", { width: desk.width, height: desk.height, deviceScaleFactor: 1, mobile: false });
+  await send("Emulation.setTouchEmulationEnabled", { enabled: false });
+  await send("Page.navigate", { url: URL });
+  const motion = await evaluate(async () => {
+    const lcp = new Promise((resolve) => {
+      new PerformanceObserver((list) => resolve(list.getEntries().at(-1))).observe({ type: "largest-contentful-paint", buffered: true });
+    });
+    while (document.readyState === "loading") await new Promise((r) => setTimeout(r, 20));
+    const names = document.getAnimations().map((a) => a.animationName);
+    const heroIn = document.getAnimations().find((a) => a.animationName === "hero-in");
+    const firstOpacity = heroIn ? Number(heroIn.effect.getKeyframes()[0].opacity) : null;
+    const entry = await lcp;
+    const lcpEl = entry?.element;
+    while (!window.__ampasaReady) await new Promise((r) => setTimeout(r, 20));
+    const card = document.querySelector(".news__grid [data-reveal]");
+    const hiddenBefore = getComputedStyle(card).opacity === "0";
+    card.scrollIntoView({ block: "center", behavior: "instant" });
+    await new Promise((r) => setTimeout(r, 2000));
+    const shownAfter = getComputedStyle(card).opacity === "1";
+    location.hash = "#articulacao-nacional";
+    await new Promise((r) => setTimeout(r, 900));
+    const arrive = document.querySelector("#articulacao-nacional .pillar__icon").getAnimations().map((a) => a.animationName);
+    return {
+      names: [...new Set(names)],
+      firstOpacity,
+      lcp: lcpEl ? `${lcpEl.tagName.toLowerCase()}.${lcpEl.className || ""}`.replace(/\s+/g, ".") : "nenhum",
+      lcpReveal: Boolean(lcpEl?.closest("[data-reveal]")),
+      lcpTime: Math.round(entry?.startTime ?? 0),
+      hiddenBefore,
+      shownAfter,
+      arrive,
+    };
+  });
+  check(motion.names.includes("hero-in") && motion.names.includes("photo-settle"), "abertura do hero e foto assentando rodam em CSS no carregamento", motion.names.join(", "));
+  check(motion.firstOpacity > 0, "abertura do hero nunca parte de opacidade 0 (MOV-28)", `começa em ${motion.firstOpacity}`);
+  check(!motion.lcpReveal, "o maior elemento da tela não depende da entrada por JS", `LCP: ${motion.lcp} em ${motion.lcpTime}ms`);
+  check(motion.hiddenBefore && motion.shownAfter, "cards entram quando chegam na tela");
+  check(motion.arrive.includes("pillar-arrive"), "pilar de destino acende ao chegar pelo menu", motion.arrive.join(", "));
+
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await send("Page.navigate", { url: URL });
+  const reduced = await evaluate(async () => {
+    while (document.readyState !== "complete" || !window.__ampasaReady) await new Promise((r) => setTimeout(r, 20));
+    await new Promise((r) => setTimeout(r, 100));
+    const hidden = [...document.querySelectorAll("[data-reveal]")].filter((el) => getComputedStyle(el).opacity !== "1").length;
+    return { running: document.getAnimations().filter((a) => a.playState === "running").length, hidden };
+  });
+  check(reduced.running === 0 && reduced.hidden === 0, "com menos movimento, nada anima e tudo já aparece (A11-03)", JSON.stringify(reduced));
+
   check(consoleErrors.length === 0, "nenhum erro no console", consoleErrors.join(" | "));
 
   console.log(results.map((r) => r.line).join("\n"));

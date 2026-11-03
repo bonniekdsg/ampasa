@@ -58,11 +58,12 @@ test("todo asset local referenciado existe e não está vazio", () => {
   }
   for (const [, url] of css.matchAll(/url\("?([^")]+)"?\)/g)) refs.add(url);
 
+  // Pendentes valem com ou sem a barra inicial (o 404 usa caminhos a partir da raiz).
   const pending = new Set(
-    [...html.matchAll(/href="([^"]+)"[^>]*data-pendente/g)].map((m) => m[1]),
+    [...html.matchAll(/href="([^"]+)"[^>]*data-pendente/g)].map((m) => m[1].replace(/^\//, "")),
   );
   for (const ref of refs) {
-    if (/^(https?:|mailto:|tel:|data:)/.test(ref) || ref === "./" || ref === "/" || pending.has(ref)) continue;
+    if (/^(https?:|mailto:|tel:|data:)/.test(ref) || ref === "./" || ref === "/" || pending.has(ref.replace(/^\//, ""))) continue;
     const file = join(ROOT, ref.replace(/^\//, ""));
     assert.ok(existsSync(file), `não existe: ${ref}`);
     assert.ok(statSync(file).size > 0, `vazio: ${ref}`);
@@ -113,5 +114,5 @@ test("links ainda sem destino estão marcados com data-pendente", () => {
   for (const [tag, href] of outbound) {
     assert.match(tag, /data-pendente/, `${href} sem data-pendente`);
   }
-  console.log(`  links pendentes: ${outbound.map(([, href]) => href).join(", ")}`);
+  console.log(`  links pendentes: ${[...new Set(outbound.map(([, href]) => href))].join(", ")}`);
 });

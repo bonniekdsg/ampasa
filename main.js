@@ -73,9 +73,11 @@ for (const type of ["scroll", "resize"]) {
 }
 
 // ---------- Entradas na rolagem ----------
-// Sobe 12px e aparece, em cascata entre irmãos (MOV-04).
+// Sobe 12px e aparece, em cascata entre irmãos (MOV-04). O efeito está no CSS;
+// aqui só o atraso de cada irmão e o gatilho quando o bloco entra na tela.
 const reveals = [...document.querySelectorAll("[data-reveal]")];
-const STAGGER_MS = 90;
+// Lê o mesmo --stagger do CSS, para hero e rolagem andarem no mesmo ritmo.
+const STAGGER_MS = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--stagger")) || 120;
 
 for (const el of reveals) {
   const siblings = [...el.parentElement.children].filter((child) => child.hasAttribute("data-reveal"));

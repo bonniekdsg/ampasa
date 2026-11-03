@@ -33,6 +33,7 @@
   --red-800: #a3102a;
   --rose-100: #f9e1e4;
   --rose-200: #f8d5db;
+  --rose-300: #f2c4cc;
   --cream-50: #faf6f3;
   --line-200: #e6dfda;
   --ink-900: #2b2b2b;
@@ -49,6 +50,8 @@
   --color-action-hover: var(--red-700);
   --color-on-dark: var(--white);
   --color-on-dark-hover: var(--rose-200);
+  --color-on-dark-muted: rgb(255 255 255 / 0.78);
+  --color-on-dark-line: rgb(255 255 255 / 0.14);
   --color-dark-surface: var(--wine-900);
   --color-dark-surface-hover: var(--wine-800);
   --color-tag-bg: var(--rose-200);
@@ -108,11 +111,20 @@
   --layer-raised: 1;
   --layer-header: 10;
 
-  /* Movimento */
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --dur-state: 180ms;
-  --dur-state-out: 140ms;
-  --dur-reveal: 800ms;
+  /* Movimento. Interface: curva de saída (nunca ease-in), no teto de 250ms e
+     saída cerca de 20% mais rápida que a entrada (MOV-16). Entradas: curva
+     macia, que desacelera aos poucos em vez de frear seco, mais longa e com
+     cascata mais espaçada que o padrão do Livro, a pedido do autor (2026-11-03). */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-state: 240ms;
+  --dur-state-out: 190ms;
+  --dur-reveal: 1200ms;
+  --dur-settle: 2400ms;
+  --dur-zoom: 900ms;
+  --dur-arrive: 2000ms;
+  --stagger: 120ms;
+  --reveal-distance: 16px;
 }
 
 @media (max-width: 1240px) {
@@ -141,6 +153,7 @@
     --gutter: 20px;
     --header-h: 72px;
     --logo-w: 176px;
+    --reveal-distance: 10px;
     --control-lg: 52px;
   }
 }
@@ -557,7 +570,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 600ms var(--ease-out);
+  transition: transform var(--dur-zoom) var(--ease-soft);
 }
 .card__body {
   display: flex;
@@ -612,25 +625,120 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .card:hover .card__more img { transform: translateX(4px); }
 }
 
-/* ---------- Rodapé ---------- */
-.footer { margin-top: 41px; }
-.footer__wave { width: 100%; height: auto; aspect-ratio: 1920 / 187; min-height: 72px; }
-
-/* ---------- Entradas na rolagem ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(12px);
-    transition:
-      opacity var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms),
-      transform var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms);
-  }
-  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+/* ---------- Rodapé ----------
+   A onda do Figma abre o rodapé; abaixo dela, o mesmo vinho do header. */
+.footer {
+  margin-top: 41px;
+  color: var(--color-on-dark);
+  --color-focus: var(--color-on-dark);
 }
+.footer__wave { width: 100%; height: auto; aspect-ratio: 1920 / 187; min-height: 72px; }
+.footer__body {
+  margin-top: -1px;
+  padding-block: var(--space-24) calc(var(--space-32) + env(safe-area-inset-bottom, 0px));
+  background: var(--color-dark-surface);
+}
+.footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: var(--space-64);
+  padding-bottom: var(--space-48);
+}
+.footer__brand { display: grid; justify-items: start; align-content: start; gap: var(--space-24); }
+/* O logo menor não reduz a área de toque do link (CTL-09). */
+.footer__logo { display: inline-flex; align-items: center; min-height: var(--control-touch); border-radius: 4px; }
+/* 25% menor que o logo do header, em todas as telas. */
+.footer__logo img { width: calc(var(--logo-w) * 0.75); height: auto; aspect-ratio: 234.511 / 55.8768; }
+.footer__tagline { max-width: 380px; font-size: var(--fs-body); line-height: 1.5; color: var(--color-on-dark-muted); }
+.footer__nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-32); }
+.footer__title {
+  margin-bottom: var(--space-8);
+  font-size: var(--fs-tag);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-on-dark-hover);
+}
+.footer__col a,
+.footer__legal a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--control-touch);
+  color: var(--color-on-dark-muted);
+  transition: color var(--dur-state) var(--ease-out);
+}
+.footer__col a { font-size: var(--fs-body); }
+.footer__top-link img { transition: translate var(--dur-state) var(--ease-out); }
+@media (hover: hover) {
+  .footer__col a:hover,
+  .footer__legal a:hover { color: var(--color-on-dark); }
+  .footer__top-link:hover img { translate: 0 -3px; }
+}
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-24);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--color-on-dark-line);
+  font-size: var(--fs-tag);
+  color: var(--color-on-dark-muted);
+}
+.footer__legal { display: flex; flex-wrap: wrap; gap: 0 var(--space-24); }
+
+/* ---------- Movimento ----------
+   Orçamento da página (MOT-01): uma entrada, um momento assinatura na primeira
+   dobra e uma microinteração por seção. Tudo com animation + translate/scale,
+   que não brigam com o transform dos hovers (MOV-13). */
+
+/* Pilar de destino: o círculo do ícone fica um degrau acima enquanto ele é o alvo. */
+.pillar:target .pillar__icon { background: var(--color-tag-bg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Entrada: quando a seção chega na tela, cada bloco sobe 12px (8px no
+     celular) e aparece, em cascata entre irmãos (MOV-04). */
+  .js [data-reveal]:not(.is-visible) { opacity: 0; translate: 0 var(--reveal-distance); }
+  .js [data-reveal].is-visible {
+    animation: reveal var(--dur-reveal) var(--ease-soft) var(--reveal-delay, 0ms) both;
+  }
+
+  /* Abertura do hero só em CSS, desde o primeiro desenho, sem esperar o JS
+     (HER-07). Parte de .01, nunca de 0: o título pode ser o LCP (MOV-28). */
+  .hero__content > * { animation: hero-in var(--dur-reveal) var(--ease-soft) both; }
+  .hero__content > :nth-child(2) { animation-delay: var(--stagger); }
+  .hero__content > :nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+  .hero__content > :nth-child(4) { animation-delay: calc(var(--stagger) * 3); }
+
+  /* Momento assinatura: quando a página carrega, a foto do hero assenta de
+     106% para 100% por dentro da moldura, para a abertura ganhar vida sem
+     segurar nada (zoom dentro da moldura, MOT-03). A máscara recorta o excesso. */
+  .hero__photo img { animation: photo-settle var(--dur-settle) var(--ease-soft) both; }
+
+  /* Microinteração dos pilares: quando a pessoa chega por um link do menu
+     Atuação, o círculo do ícone acende um degrau e volta, para mostrar onde
+     ela caiu. Espera a rolagem suave terminar. */
+  .pillar:target .pillar__icon { animation: pillar-arrive var(--dur-arrive) var(--ease-soft) 450ms both; }
+}
+
+@keyframes reveal { from { opacity: 0; translate: 0 var(--reveal-distance); } }
+@keyframes hero-in { from { opacity: 0.01; translate: 0 var(--reveal-distance); } }
+@keyframes photo-settle { from { scale: 1.06; } }
+@keyframes pillar-arrive {
+  0% { background: var(--color-icon-bg); }
+  25% { background: var(--rose-300); }
+  100% { background: var(--color-tag-bg); }
+}
+
+/* Menos movimento: o estado final aparece direto (A11-03, MOT-17). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    animation: none !important;
   }
 }
 
@@ -658,6 +766,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero__lead { max-width: 560px; }
   .commitment__seal { width: 240px; height: 240px; top: -48px; right: -56px; }
   .news { margin-top: var(--space-64); }
+  .footer__top { grid-template-columns: 1fr; gap: var(--space-40); }
 }
 
 @media (max-width: 900px) {
@@ -684,6 +793,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .card { flex-direction: column; }
   .card__media { width: 100%; aspect-ratio: 306 / 142; }
   .card__body { padding: var(--space-16) 20px 20px; }
+
+  /* Rodapé centralizado no celular (MOB-16). */
+  .footer__top { padding-bottom: var(--space-32); }
+  .footer__brand { justify-items: center; text-align: center; }
+  .footer__nav { grid-template-columns: 1fr; gap: var(--space-24); text-align: center; }
+  .footer__bottom { flex-direction: column; text-align: center; padding-top: var(--space-24); }
+  .footer__legal { justify-content: center; }
 }
 
 /* ---------- Cores forçadas (Windows) ---------- */
