@@ -23,6 +23,7 @@ const PORT = 9334;
 const VIEWPORTS = [
   { name: "1920", width: 1920, height: 1080 },
   { name: "1440", width: 1440, height: 900 },
+  { name: "1248", width: 1248, height: 800 },
   { name: "1280-baixo", width: 1280, height: 720 },
   { name: "1024", width: 1024, height: 768, mobile: true },
   { name: "768", width: 768, height: 1024, mobile: true },
@@ -158,6 +159,17 @@ try {
       for (const r of mores) moreRows.set(Math.round(r.top / 50), [...(moreRows.get(Math.round(r.top / 50)) ?? []), r.bottom]);
       out.moreSpread = [...moreRows.values()].filter((b) => b.length > 1).map((b) => Math.max(...b) - Math.min(...b));
 
+      // Header: logo, menu e botão sem se tocar e dentro da faixa (só quando o menu está aberto na barra).
+      const logo = document.querySelector(".header__logo").getBoundingClientRect();
+      const bar = document.querySelector(".header__inner").getBoundingClientRect();
+      const toggleShown = getComputedStyle(document.querySelector("[data-menu-toggle]")).display !== "none";
+      if (toggleShown) {
+        out.headerGap = null;
+      } else {
+        const menu = document.querySelector("[data-menu]").getBoundingClientRect();
+        out.headerGap = Math.round(menu.left - logo.right);
+        out.headerInside = menu.right <= bar.right + 0.5;
+      }
       out.h1Lines = Math.round(document.querySelector("h1").getBoundingClientRect().height / parseFloat(getComputedStyle(document.querySelector("h1")).lineHeight));
       out.height = doc.scrollHeight;
       return out;
@@ -168,6 +180,11 @@ try {
     check(m.smallText.length === 0, `${vp.name}: nenhum texto abaixo de 14px`, m.smallText.slice(0, 4).join("; "));
     check(m.smallTargets.length === 0, `${vp.name}: alvos de toque no tamanho mínimo`, m.smallTargets.slice(0, 4).join("; "));
     check(m.clipped.length === 0, `${vp.name}: nenhum texto cortado`, m.clipped.join("; "));
+    check(
+      m.headerGap === null || (m.headerGap >= 32 && m.headerInside),
+      `${vp.name}: header sem itens encostados`,
+      m.headerGap === null ? "menu recolhido" : `${m.headerGap}px entre logo e menu`,
+    );
     check(m.h1Lines <= 2, `${vp.name}: H1 em até duas linhas`, `${m.h1Lines} linhas`);
     check(m.cardRows.every((d) => d < 1), `${vp.name}: cards da mesma linha com a mesma altura`, m.cardRows.join(", "));
     check(m.moreSpread.every((d) => d < 1), `${vp.name}: "Leia mais" na mesma linha de base`, m.moreSpread.join(", "));

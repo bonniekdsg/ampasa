@@ -5,7 +5,7 @@ const header = document.querySelector("[data-header]");
 const menu = document.querySelector("[data-menu]");
 const toggle = document.querySelector("[data-menu-toggle]");
 const toggleLabel = document.querySelector("[data-menu-label]");
-const compact = window.matchMedia("(max-width: 1180px)");
+const compact = window.matchMedia("(max-width: 1240px)");
 
 // ---------- Menu do celular ----------
 function setMenu(open, { returnFocus = false } = {}) {

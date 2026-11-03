@@ -2,8 +2,9 @@
 # Gera img/*.avif, img/*.webp e os SVGs de img/ a partir dos exports do Figma
 # (figma-src/, fora do git). Frame de origem: AMPASA INDEX (4:365).
 #
-# Foto do hero: no Figma ela ocupa 1957×659 a partir de x=300 do frame de 1920
-# e aparece por inteiro em telas largas, então o desktop usa a imagem toda.
+# Foto do hero: no Figma ela começa em x=300 do frame de 1920 e aparece por
+# inteiro em telas largas, então o desktop usa a imagem toda. Na tela ela tem
+# 2076×699 (a altura do hero); a versão 2x é a resolução original.
 # No celular e no tablet ela entra abaixo do texto num recorte próprio, só com
 # as três pessoas (IMG-02), sem cortar rosto nem cabeça.
 #
@@ -44,8 +45,8 @@ crop  card-sus.png         card-sus      0    0  306   142
 crop  card-encontro.png    card-encontro 0    0  306   142
 crop  card-vacinacao.png   card-vacinacao 0   0  306   142
 
-encode hero-wide      hero-wide-1960    1960
-encode hero-wide      hero-wide-3920    3920 72 48
+encode hero-wide      hero-wide-2080    2080
+encode hero-wide      hero-wide-4026    4026 72 48
 encode hero-people    hero-people-800   800
 encode hero-people    hero-people-1400  1400 74 50
 # Os cards vêm do Figma com 306px de largura; não existe versão maior.

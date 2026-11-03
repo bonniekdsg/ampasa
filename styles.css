@@ -68,6 +68,7 @@
   --fs-body: 16px;
   --fs-label-lg: 18px;
   --fs-label: 14px;
+  --fs-nav: 16px;
   --fs-link: 16px;
   --fs-tag: 14px;
 
@@ -98,9 +99,9 @@
   --content: 1192px;
   --header-content: 1280px;
   --gutter: 32px;
-  --header-h: 141px;
-  --hero-h: 659px;
-  --logo-w: 288px;
+  --header-h: 100px;
+  --hero-h: 699px;
+  --logo-w: 234.5px;
 
   /* Camadas */
   --layer-base: 0;
@@ -114,14 +115,10 @@
   --dur-reveal: 800ms;
 }
 
-/* Laptops baixos: o header de 141px tomaria espaço demais da primeira tela. */
-@media (min-width: 1181px) and (max-height: 860px) {
-  :root { --header-h: 112px; --logo-w: 236px; }
-}
 @media (max-width: 1240px) {
   :root { --gutter: 24px; }
 }
-@media (max-width: 1180px) {
+@media (max-width: 1240px) {
   :root { --header-h: 88px; --logo-w: 210px; }
 }
 @media (max-width: 1024px) {
@@ -287,8 +284,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   margin-inline: auto;
 }
 .header__logo { flex: none; border-radius: 4px; }
-.header__logo img { width: var(--logo-w); height: auto; aspect-ratio: 287.489 / 68.5; }
-.header__menu { display: flex; align-items: center; gap: 28px; }
+.header__logo img { width: var(--logo-w); height: auto; aspect-ratio: 234.511 / 55.8768; }
+.header__menu { display: flex; align-items: center; gap: 85px; }
 .header__divider { width: 1.5px; height: 38px; background: var(--color-on-dark); }
 
 .nav__list { display: flex; align-items: center; gap: 41px; }
@@ -297,7 +294,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   align-items: center;
   gap: 6px;
   min-height: var(--control-touch);
-  font-size: var(--fs-label);
+  font-size: var(--fs-nav);
   font-weight: 600;
   line-height: 24px;
   color: var(--color-on-dark);
@@ -354,7 +351,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .header__toggle { display: none; }
 
-@media (max-width: 1180px) {
+/* Menu, divisor e botão somam 880px: abaixo de 1240 o header vira menu. */
+@media (max-width: 1240px) {
   .header__toggle {
     display: grid;
     place-items: center;
@@ -426,8 +424,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--color-on-dark);
   --color-focus: var(--color-on-dark);
 }
-/* Foto: 1957×659 a partir de x=300 do frame de 1920 (= 660px à esquerda do
-   centro), com a máscara do Figma: transparente em 2,8% e opaca em 85%. */
+/* Foto: a partir de x=300 do frame de 1920 (= 660px à esquerda do centro), na
+   proporção 1957×659, com a máscara do Figma: transparente em 2,8% e opaca em
+   85%. Ocupa a altura toda do hero (699px); no Figma ela ficou com 659 e deixa
+   uma faixa de 40px sem foto embaixo, que aqui não se repete. */
 .hero__photo {
   display: block;
   position: absolute;
