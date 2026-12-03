@@ -4,3 +4,11 @@
 figma-src/
 # Capturas do QA no navegador.
 tests/shots/
+
+# Site antigo da AMPASA: o PHP tem senhas do banco e do e-mail escritas no
+# código. Nunca versionar nem publicar, nem por cópia parcial.
+public_html/
+*.php
+*.sql
+*.sql.gz
+.env

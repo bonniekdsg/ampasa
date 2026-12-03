@@ -650,6 +650,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* 25% menor que o logo do header, em todas as telas. */
 .footer__logo img { width: calc(var(--logo-w) * 0.75); height: auto; aspect-ratio: 234.511 / 55.8768; }
 .footer__tagline { max-width: 380px; font-size: var(--fs-body); line-height: 1.5; color: var(--color-on-dark-muted); }
+.footer__address { font-size: var(--fs-body); font-style: normal; line-height: 1.5; color: var(--color-on-dark-muted); }
 .footer__nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-32); }
 .footer__title {
   margin-bottom: var(--space-8);

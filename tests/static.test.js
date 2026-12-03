@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { readFileSync, statSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -115,4 +116,28 @@ test("links ainda sem destino estão marcados com data-pendente", () => {
     assert.match(tag, /data-pendente/, `${href} sem data-pendente`);
   }
   console.log(`  links pendentes: ${[...new Set(outbound.map(([, href]) => href))].join(", ")}`);
+});
+
+test("nada do site antigo nem segredo entra no repositório", () => {
+  // O PHP antigo (public_html) tem senhas do banco e do e-mail no código.
+  let tracked;
+  try {
+    tracked = execFileSync("git", ["ls-files"], { cwd: ROOT, encoding: "utf8" }).split("\n");
+  } catch {
+    return; // fora de um checkout do git não há o que conferir
+  }
+  const proibidos = tracked.filter((file) => /(^|\/)public_html\/|\.php$|\.sql(\.gz)?$|(^|\/)\.env$/i.test(file));
+  assert.deepEqual(proibidos, [], `arquivos proibidos no git: ${proibidos.join(", ")}`);
+});
+
+test(".htaccess da Hostinger mantém prévia fora do Google, 404 e cabeçalhos", () => {
+  // Só as diretivas: comentários podem citar palavras proibidas sem aplicá-las.
+  const rules = read(".htaccess").split("\n").filter((line) => !line.trim().startsWith("#")).join("\n");
+  assert.match(rules, /ErrorDocument 404 \/404\.html/);
+  assert.match(rules, /Options -Indexes/);
+  assert.match(rules, /X-Robots-Tag "noindex/, "prévia sem noindex (OPS-09): só remover na publicação no domínio");
+  for (const header of ["Strict-Transport-Security", "X-Content-Type-Options", "Referrer-Policy", "frame-ancestors"]) {
+    assert.match(rules, new RegExp(header), `falta ${header}`);
+  }
+  assert.doesNotMatch(rules, /immutable/, "sem hash no nome dos arquivos, nada pode ser immutable (OPS-22)");
 });

@@ -1,0 +1,58 @@
+# AMPASA, regras do servidor na Hostinger (LiteSpeed/Apache lê este arquivo).
+# Mesmo nível que o nginx de uma VPS teria (HOS-06): HTTPS, cabeçalhos de
+# segurança, cache e 404 com o status certo.
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS sempre, num único salto.
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Ferramentas, testes e arquivos do projeto não são páginas do site.
+  RewriteRule ^(tests|tools|figma-src|node_modules)(/|$) - [R=404,L]
+  RewriteRule ^(package(-lock)?\.json|\.gitignore|\.git(/|$)) - [R=404,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_headers.c>
+  # PRÉVIA: fora do Google enquanto o site roda no domínio temporário (OPS-09).
+  # Remover esta linha só na publicação no ampasa.com.br.
+  Header always set X-Robots-Tag "noindex, nofollow"
+
+  # Segurança (SEG-05). A CSP completa está no <meta> de cada página; aqui vão
+  # as diretivas que só funcionam por cabeçalho.
+  Header always set Content-Security-Policy "frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+
+  # Cache (OPS-22). Os arquivos não têm hash no nome, então nada é "immutable":
+  # HTML revalida sempre; CSS e JS por uma hora; imagens e fontes por 30 dias.
+  # Imagem trocada ganha nome novo (IMG-07).
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(avif|webp|png|jpg|svg|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
